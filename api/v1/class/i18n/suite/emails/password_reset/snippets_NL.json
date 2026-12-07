@@ -3,7 +3,7 @@
     "greetings": "Hallo",
     "message": "we hebben uw verzoek ontvangen om uw wachtwoord opnieuw in te stellen.[BR]Hieronder vindt u de link om uw wachtwoord opnieuw in te stellen.",
     "note": "Als u dit niet zelf heeft gedaan, informeer dan onmiddellijk uw leidinggevende.",
-    "security_note": "Opmerking: om veiligheidsredenen is de link slechts 10 minuten geldig. Na het verlopen moet u uw wachtwoord opnieuw instellen.",
+    "security_note": "Opmerking: deze link is {minutes} minuten geldig en kan maar eenmaal worden gebruikt. Vraag na het verlopen een nieuwe link aan.",
     "end": "Met vriendelijke groeten",
     "noreply": "automatische afzender",
     "gdpr": "U ontvangt de e-mail omdat u akkoord bent gegaan met de Algemene Voorwaarden. [BR] De huidige Algemene Verordening Gegevensbescherming kunt u hier bekijken"

@@ -12,7 +12,7 @@
   "worktime_added": "Note: Work time successfully added!",
   "password_changed": "Note: Your password has been changed successfully. Please log in again.",
   "password_change_failed": "Error: Your password could not be changed, please contact support.",
-  "password_reset": "Note: An email has been sent so you can reset your password.",
+  "password_reset": "If a matching active account exists, you will receive an email to reset your password.",
   "nodata": "Error: No username or password entered.",
   "wrongdata": "Error: Incorrect login credentials.",
   "worktime_review": "Note: Work time successfully submitted for review!",

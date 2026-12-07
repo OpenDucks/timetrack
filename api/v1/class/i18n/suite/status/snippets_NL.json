@@ -12,7 +12,7 @@
   "worktime_added": "Opmerking: Werkuren succesvol toegevoegd!",
   "password_changed": "Opmerking: Je wachtwoord is succesvol gewijzigd. Log opnieuw in.",
   "password_change_failed": "Fout: Je wachtwoord kon niet worden gewijzigd, neem contact op met support.",
-  "password_reset": "Opmerking: Er is een e-mail verstuurd om je wachtwoord te resetten.",
+  "password_reset": "Als er een bijbehorend actief account bestaat, ontvang je een e-mail om je wachtwoord te resetten.",
   "nodata": "Fout: Geen gebruikersnaam of wachtwoord ingevoerd.",
   "wrongdata": "Fout: Onjuiste inloggegevens.",
   "worktime_review": "Opmerking: Werkuren succesvol ter controle ingediend!",

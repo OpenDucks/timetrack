@@ -19,6 +19,7 @@ require_once dirname(__DIR__, 1) . "/class/notifications/notifications.arbeit.in
 require_once dirname(__DIR__, 1) . "/class/i18n/i18n.arbeit.inc.php";
 require_once dirname(__DIR__, 1) . "/class/benutzer/benutzer.arbeit.inc.php";
 require_once dirname(__DIR__, 1) . "/class/auth/auth.arbeit.inc.php";
+require_once dirname(__DIR__, 1) . "/class/auth/PasswordResetService.php";
 require_once dirname(__DIR__, 1) . "/class/mode/mode.arbeit.inc.php";
 require_once dirname(__DIR__, 1) . "/class/notifications/plugins/autodelete.notifications.arbeit.inc.php";
 require_once dirname(__DIR__, 1) . "/class/exceptions/exceptions.arbeit.inc.php";
