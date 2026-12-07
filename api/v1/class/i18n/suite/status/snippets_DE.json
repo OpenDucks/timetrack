@@ -12,7 +12,7 @@
   "worktime_added": "Hinweis: Arbeitszeit erfolgreich hinzugefügt!",
   "password_changed": "Hinweis: Dein Passwort wurde erfolgreich geändert. Bitte melde dich erneut an.",
   "password_change_failed": "Fehler: Dein Passwort konnte nicht geändert werden, bitte kontaktiere den Support.",
-  "password_reset": "Hinweis: Es wurde eine E-Mail verschickt, damit du dein Passwort zurücksetzen kannst.",
+  "password_reset": "Hinweis: Falls ein passendes aktives Konto existiert, erhältst du eine E-Mail zum Zurücksetzen deines Passworts.",
   "nodata": "Fehler: Es wurde kein Benutzername oder Passwort eingegeben.",
   "wrongdata": "Fehler: Falsche Anmeldedaten.",
   "worktime_reviewed": "Hinweis: Arbeitszeit erfolgreich auf Prüfung gestellt!",

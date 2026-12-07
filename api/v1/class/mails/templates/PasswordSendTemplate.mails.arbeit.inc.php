@@ -14,6 +14,7 @@ class PasswordSendTemplate implements MailsTemplateInterface {
             $loc = $i18n->loadLanguage(null, "emails/password_send");
             $base_url = Arbeitszeit::get_app_ini()["general"]["base_url"];
             $password = $data["password"];
+            $type = $data["type"] ?? 0;
             $conn = $arbeit->db();
             $sql = "SELECT * FROM `users` WHERE username = ?;";
             $res = $conn->sendQuery($sql);
@@ -25,15 +26,10 @@ class PasswordSendTemplate implements MailsTemplateInterface {
                 $data = $res->fetch(\PDO::FETCH_ASSOC);
             } else {
                 Exceptions::error_rep("An error occurred while fetching user data from database for user '{$data["username"]}'. See previous message for more information.");
-                return [
-                    "error" => [
-                        "error_code" => 10,
-                        "error_message" => "Error while fetching user data (results > 1 or 0)"
-                    ]
-                ];
+                throw new \RuntimeException("Could not find password mail recipient.");
             }
             $subject = "{$loc["subject"]} | {$ii}";
-            if($data["type"] ==1){
+            if($type == 1){
                 $password = "{$loc["note"]}";
             }
             $text = <<< DATA
@@ -42,7 +38,7 @@ class PasswordSendTemplate implements MailsTemplateInterface {
             <p>{$loc["message"]}: https://{$base_url}/</p>
 
             <p>{$loc["password"]}: "{$password}"</p>
-            
+
             <br>
             <p>{$loc["end"]}</p>
             <br>

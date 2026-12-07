@@ -202,11 +202,14 @@ namespace Arbeitszeit{
          * @return bool Returns true on success
          */
         public function logout(){
-            EventDispatcherService::get()->dispatch(new LoggedOutUserEvent($_SESSION["username"]));
-            session_start();
+            if (session_status() !== PHP_SESSION_ACTIVE) {
+                session_start();
+            }
+            if (isset($_SESSION["username"])) {
+                EventDispatcherService::get()->dispatch(new LoggedOutUserEvent($_SESSION["username"]));
+            }
             session_unset();
-            session_destroy();
-            return true;
+            return session_destroy();
         }
 
         /**
@@ -216,8 +219,13 @@ namespace Arbeitszeit{
          * @return bool Returns true on success, false otherwise
          */
         public function reset_password($username){
+            $resets = new PasswordResetService($this->db->__get("connection"));
+            $token = $resets->issue($username);
+            if ($token === null) {
+                return false;
+            }
             $this->mails()->init(new PHPMailerMailsProvider($this, $username, true));
-            if($this->mails()->sendMail("PasswordResetTemplate", ["username" => $username, "email" => $this->benutzer()->get_user($username)["email"]]) == 1){
+            if($this->mails()->sendMail("PasswordResetTemplate", ["username" => $username, "token" => $token]) == 1){
                 return true;
             } else {
                 return false;

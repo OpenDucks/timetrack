@@ -6,11 +6,16 @@ use Arbeitszeit\Mails\MailsTemplateInterface;
 use Arbeitszeit\Arbeitszeit;
 use Arbeitszeit\Exceptions;
 use Arbeitszeit\Mails\MailTemplateData;
+use Arbeitszeit\PasswordResetService;
 
 class PasswordResetTemplate implements MailsTemplateInterface {
     public function render(array $data): MailTemplateData {
+            $token = $data["token"] ?? null;
+            if (!is_string($token) || !preg_match('/\A[a-f0-9]{64}\z/', $token)) {
+                throw new \InvalidArgumentException("A server-issued password reset token is required.");
+            }
             $arbeit = new Arbeitszeit();
-            $i18n = $arbeit->i18n(); 
+            $i18n = $arbeit->i18n();
             $loc = $i18n->loadLanguage(null, "emails/password_reset");
             $base_url = Arbeitszeit::get_app_ini()["general"]["base_url"];
             $ii = Arbeitszeit::get_app_ini()["general"]["app_name"];
@@ -24,26 +29,25 @@ class PasswordResetTemplate implements MailsTemplateInterface {
                 $data = $res->fetch(\PDO::FETCH_ASSOC);
             } else {
                 Exceptions::error_rep("An error occurred while fetching user data from database for user '{$data["username"]}'. See previous message for more information.");
-                return [
-                    "error" => [
-                        "error_code" => 10,
-                        "error_message" => "Error while fetching user data (results > 1 or 0)"
-                    ]
-                ];
+                throw new \RuntimeException("Could not find password reset recipient.");
             }
-            $token = base64_encode(implode(";", ["username" => $data["username"], "email" => $data["email"]]));
+            // base_url is configured without a scheme; never derive this from the Host header.
+            $resetUrl = "https://" . rtrim($base_url, "/") . "/suite/actions/auth/reset.php?token=" . rawurlencode($token);
+            $resetUrl = htmlspecialchars($resetUrl, ENT_QUOTES, "UTF-8");
+            $name = htmlspecialchars($data["name"], ENT_QUOTES, "UTF-8");
+            $securityNote = str_replace('{minutes}', (string) (PasswordResetService::TOKEN_TTL / 60), $loc["security_note"]);
             $subject = "{$loc["subject"]} | {$ii}";
             $text = <<< DATA
-            
-            {$loc["greetings"]} {$data["name"]},
+
+            {$loc["greetings"]} {$name},
 
             {$loc["message"]}
 
             <p>{$loc["note"]}</p>
 
-            Link: <a href="http://{$base_url}/suite/actions/auth/reset.php?token={$token}">https://{$base_url}/suite/auth/reset.php?token={$token}</a>
+            Link: <a href="{$resetUrl}">{$resetUrl}</a>
 
-            <p><b>{$loc["security_note"]}</b></p>
+            <p><b>{$securityNote}</b></p>
 
         DATA;
         return new MailTemplateData($subject, $text, $data["username"]);

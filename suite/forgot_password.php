@@ -6,7 +6,6 @@ $ini = $arbeitszeit->get_app_ini();
 $loc = $arbeitszeit->i18n()->loadLanguage(NULL, "reset");
 ?>
 <!DOCTYPE html>
-<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -15,7 +14,7 @@ $loc = $arbeitszeit->i18n()->loadLanguage(NULL, "reset");
     
     <!-- Fonts & Style -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="<?= $arbeit->benutzer()->loadUserTheme(); ?>?v=1">
+    <link rel="stylesheet" href="<?= $arbeitszeit->benutzer()->loadUserTheme(); ?>?v=1">
 </head>
 
 <body>

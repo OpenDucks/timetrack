@@ -1,6 +1,15 @@
 # CHANGELOG
 
-## 8.7.2
+## v8.7.3 - Security fix
+
+**This update requires DB migration** - run `php vendor/bin/phinx migrate -c phinx.php` before serving the updated reset handler.
+
+* Password resets now require a random, hashed, single-use token that expires after 30 minutes. Legacy reset links are invalid; request a new email after upgrading.
+* Reset requests use a generic response and HTTPS links. Successful resets revoke existing browser sessions and API tokens.
+* Fixed warnings when creating non-admin users and initializing account emails, and corrected the user-creation status redirect.
+* Logout no longer attempts to start an already active session.
+
+## v8.7.2
 
 > This will be the last release for the 8.x branch. The next release will be 9.0 which will include a new feature called `Worktime Governance` which will allow to set rules for worktimes, e.g. maximum worktime per day, minimum break time, etc. The feature is still in development and will be released as soon as it is ready.
 

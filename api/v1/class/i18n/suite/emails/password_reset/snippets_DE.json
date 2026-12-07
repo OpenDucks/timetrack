@@ -3,7 +3,7 @@
     "greetings": "Hallo",
     "message": "wir haben deine Anfrage, zum Zurücksetzen deines Passwortes erhalten.[BR]Unten findest du den Link um dein Passwort zurückzusetzen.",
     "note": "Solltest du das nicht veranlasst haben, informiere deinen Vorgesetzeten sofort.",
-    "security_note": "Hinweis: Aus sicherheitstechnischen Gründen ist der Link nur 10 Minuten gültig. Nach Ablauf musst du dein Passwort erneut zurücksetzen.",
+    "security_note": "Hinweis: Der Link ist {minutes} Minuten gültig und kann nur einmal verwendet werden. Nach Ablauf musst du einen neuen Link anfordern.",
     "end": "Mit freundlichen Grüßen",
     "noreply": "automatischer Absender",
     "gdpr": "Sie erhalten die E-Mail, weil Sie den Allgemeinen Geschäftsbedingungen zugestimmt haben. [BR] Die aktuelle Datenschutz-Grundverordnung können Sie hier einsehen"

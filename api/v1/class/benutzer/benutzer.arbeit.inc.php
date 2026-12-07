@@ -468,7 +468,3 @@ namespace Arbeitszeit {
         }
     }
 }
-
-
-
-?>

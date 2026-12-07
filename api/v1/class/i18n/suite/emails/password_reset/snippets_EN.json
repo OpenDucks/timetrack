@@ -3,7 +3,7 @@
     "greetings": "Hello",
     "message": "We have received your request to reset your password.[BR]Below you will find the link to reset your password.",
     "note": "If you have not done so, inform your supervisor immediately.",
-    "security_note": "Note: For security reasons, the link is only valid for 10 minutes. After this period, you must reset your password again.",
+    "security_note": "Note: This link expires after {minutes} minutes and can only be used once. After it expires, please request a new link.",
     "end": "Best regards",
     "noreply": "automatic sender",
     "gdpr": "You are receiving the email because you have agreed to the general terms and conditions. [BR] You can view the current General Data Protection Regulation here"
